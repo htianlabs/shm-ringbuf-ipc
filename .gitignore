@@ -1,0 +1,7 @@
+/target
+Cargo.lock
+*.exe
+*.obj
+*.o
+*.pdb
+shm_producer_bench
