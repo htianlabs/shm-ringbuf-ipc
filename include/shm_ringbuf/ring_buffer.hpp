@@ -270,11 +270,10 @@ public:
 
 private:
     SpscConsumer(ShmControlBlock* ctrl, std::uint8_t* ring, std::size_t cap) noexcept
-        : ctrl_(ctrl), ring_(ring), capacity_(cap), mask_(cap - 1) {}
+        : ctrl_(ctrl), ring_(ring), mask_(cap - 1) {}
 
     ShmControlBlock* ctrl_;
     std::uint8_t* ring_;
-    std::size_t capacity_;
     std::size_t mask_;
     std::uint64_t cached_write_pos_{0};
 };
