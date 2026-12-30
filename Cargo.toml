@@ -2,7 +2,7 @@
 name = "shm-ringbuf-ipc"
 version = "0.1.0"
 edition = "2021"
-authors = ["Hongliang Tian <chongliang@htianlabs.com>"]
+authors = ["Hongliang Tian <hongliang@htianlabs.com>"]
 license = "MIT"
 description = "Cache-line-isolated wait-free SPSC shared-memory ring buffer & zero-copy TLV+CRC32 IPC bus across C++20 and Rust."
 repository = "https://github.com/luck-tian/shm-ringbuf-ipc"
