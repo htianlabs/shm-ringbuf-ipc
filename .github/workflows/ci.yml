@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify-ipc:
+    name: C++20 <-> Rust Shared-Memory IPC (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Ubuntu Linux (GCC C++20 + Rust)
+            os: ubuntu-latest
+            cxx: g++
+          - label: Ubuntu Linux (Clang C++20 + Rust)
+            os: ubuntu-latest
+            cxx: clang++
+          - label: Windows Server (MSVC C++20 + Rust)
+            os: windows-latest
+            cxx: cl
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Build C++20 Producer & Run Native SPSC Benchmark (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          ${{ matrix.cxx }} -std=c++20 -O3 -Wall -Wextra -Wpedantic -Werror -Iinclude cpp/shm_producer_bench.cpp -pthread -lrt -o shm_producer_bench
+          ./shm_producer_bench
+
+      - name: Build C++20 Producer & Run Native SPSC Benchmark (Windows MSVC)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          cl /nologo /std:c++20 /O2 /EHsc /W4 /WX /Iinclude cpp\shm_producer_bench.cpp /Fe:shm_producer_bench.exe
+          shm_producer_bench.exe
+
+      - name: Check Rust formatting & Clippy (-D warnings)
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --all-targets -- -D warnings
+
+      - name: Run Cross-Process C++20 -> Rust OS Shared-Memory IPC Integration Suite
+        env:
+          CPP_PRODUCER_BIN: ${{ runner.os == 'Windows' && 'shm_producer_bench.exe' || './shm_producer_bench' }}
+        run: cargo test -- --nocapture
