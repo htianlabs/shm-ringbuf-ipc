@@ -1,6 +1,7 @@
 # `shm-ringbuf-ipc`
 
-[![CI](https://github.com/luck-tian/shm-ringbuf-ipc/actions/workflows/ci.yml/badge.svg)](https://github.com/luck-tian/shm-ringbuf-ipc/actions/workflows/ci.yml)
+[![CI](https://github.com/htianlabs/shm-ringbuf-ipc/actions/workflows/ci.yml/badge.svg)](https://github.com/htianlabs/shm-ringbuf-ipc/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/htianlabs/shm-ringbuf-ipc?color=brightgreen)](https://github.com/htianlabs/shm-ringbuf-ipc/releases)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)](./include/shm_ringbuf/ring_buffer.hpp)
 [![Rust](https://img.shields.io/badge/Rust-2021-orange.svg)](./src/lib.rs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
